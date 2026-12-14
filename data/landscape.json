@@ -216,16 +216,23 @@
   "products": [
     {
       "id": "zs-att",
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "name": "ZeroSignal",
       "mode": "TEE nodes",
       "group": "open",
       "reason": "Opened only inside a CPU enclave your app checks and a Tinfoil model enclave that enclave checks and encrypts your prompt to. Tinfoil's gateway in between passes only ciphertext. No email or card, and your IP and your prompt reach different parties. The one node doing this is TxnLab's, and Tinfoil runs the models.",
-      "setup": "Web app at zerosignal.ai with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.41.1 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.",
+      "setup": "Web app at zerosignal.ai with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.41.2 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.",
       "quits": "The hosted web app, the ipfs.zerosignal.ai address and both attested nodes, which TxnLab runs, stop. Operators, the public registry and zs-proxy keep working, but no attested node would remain until someone runs one from a zs-node release or its public source. Your recovery phrase opens your account on any copy of the web app someone pins.",
       "notes": [
         [
-          "On 11 December 2026 the node moved from Tinfoil's router to Tinfoil's gateway. The node now checks each model enclave itself and encrypts the prompt to it, so Tinfoil's router, whose AMD firmware is below AMD's minimum, no longer handles prompts. Scores are unchanged: nothing checks the GPUs per request or the model weights.",
+          "On 14 December 2026 the node began checking each model enclave's NVIDIA GPUs itself, against NVIDIA's signed reference values and a driver floor. Scores are unchanged: a GPU's report isn't tied to the machine beside it, three enclaves run AMD firmware below AMD's newest fixes, and nothing checks the model weights.",
+          [
+            "zs-gw",
+            "zs-n14"
+          ]
+        ],
+        [
+          "On 11 December 2026 the node moved from Tinfoil's router to Tinfoil's gateway. The node now checks each model enclave itself and encrypts the prompt to it, so Tinfoil's router, whose AMD firmware is below AMD's minimum, no longer handles prompts.",
           [
             "zs-gw",
             "zs-n14"
@@ -335,10 +342,10 @@
         "identity": "A passkey on your device is the account, with no email or password. Your balance has a public address that groups your payments together but carries no name.",
         "pii": "Nothing personal is needed when you fund with crypto. Card funding runs through Coinbase, which verifies your identity.",
         "payment": "You pay per message from a balance you hold. Payments settle on a public ledger under a stable address that isn't your name. Anyone can see which payments came from it, when and how much, but not what you asked.",
-        "prompt": "Your device encrypts it to a key held in the node's CPU enclave. The node encrypts it again to a Tinfoil model enclave it has checked, with GPUs in confidential mode, and Tinfoil's gateway passes it there as ciphertext. Each enclave checks its own GPUs once at boot, and nothing checks them per request. On 11 December three of the fifteen enclaves the node accepted ran on AMD machines held to a firmware floor below AMD's newest fixes, which ZeroSignal accepts; the rest were Intel machines at current firmware. The node's own Intel host is within Intel's grace period for its August update. Web searches also leave the enclave.",
+        "prompt": "Your device encrypts it to a key held in the node's CPU enclave. The node encrypts it again to a Tinfoil model enclave it has checked, with GPUs in confidential mode, and Tinfoil's gateway passes it there as ciphertext. The node checks each enclave's GPUs against NVIDIA's signed reference values at startup and on a timer, but a GPU's report isn't tied to the CPU beside it, so the node relies on the checked enclave code to collect it from its own GPUs. On 14 December three of the eighteen enclaves the node accepted ran on AMD machines held to a firmware floor below AMD's newest fixes, which ZeroSignal accepts; the rest were Intel machines at current firmware. The node's own Intel host is within Intel's grace period for its August update. Web searches also leave the enclave.",
         "split": "A relay run by a different operator sees your IP but not the request. The node sees the prompt inside its enclave and only the relay's address. Tinfoil sees it only inside a model enclave, and only the node's address; its gateway sees which model and enclave a request goes to and its size and timing, not the prompt.",
         "history": "Chats are stored encrypted on your device. Optional sync goes to a folder or bucket you choose, encrypted with a key from your passkey.",
-        "attested": "Before sending, your app checks the node's CPU attestation, boot chain, configuration and exact zs-node release, byte for byte. That configuration names Tinfoil's gateway and, for each model, the entry in Tinfoil's model registry whose enclaves the node may send it to. At startup and on a timer the node checks every enclave the gateway lists for those models: its hardware report, its configuration, which Tinfoil's registry signs and logs publicly, and its operating system and containers against Tinfoil's signed builds. It encrypts each prompt only to an enclave that passed. The GPUs get only each enclave's own check at boot, and the node marks the model weights as not verified by itself. Your app doesn't check Tinfoil itself, but the zs-node release it checks, including the code that checks Tinfoil's enclaves, rebuilds byte for byte from public source.",
+        "attested": "Before sending, your app checks the node's CPU attestation, boot chain, configuration and exact zs-node release, byte for byte. That configuration names Tinfoil's gateway and, for each model, the entry in Tinfoil's model registry whose enclaves the node may send it to. At startup and on a timer the node checks every enclave the gateway lists for those models: its hardware report, its configuration, which Tinfoil's registry signs and logs publicly, its operating system and containers against Tinfoil's signed builds, and each GPU's signed report against NVIDIA's published values, with a driver floor and revocation checks. It encrypts each prompt only to an enclave that passed. NVIDIA's GPU firmware is closed, so it is matched to NVIDIA's signatures rather than to public source, and the node marks the model weights as not verified by itself. Your app doesn't check Tinfoil itself, but the zs-node release it checks, including the code that checks Tinfoil's enclaves, rebuilds byte for byte from public source.",
         "opencode": "The protocol, both payer SDKs, the attestation verifier and zs-proxy are public under Apache 2.0, and so is Tinfoil's enclave code. zs-node, which decrypts your prompt and checks Tinfoil's enclaves, is public under the Functional Source License, and each release is also licensed under Apache 2.0 two years after it is published. The image both attested nodes run rebuilds byte for byte from its public release tag. The web app, which runs on the TypeScript SDK, is closed.",
         "serve": "Anyone can stake $250 and register a node, with no approval step, and attested-only routing admits it once your app's check of its hardware passes. Such a node can run a CPU-sized model inside its own enclave or forward to an attested upstream such as Tinfoil. Payers don't yet accept nodes with GPUs attached. Today only TxnLab's node serves these models, through Tinfoil.",
         "kill": "Both attested nodes are TxnLab's, so this setup stops if the company quits. Anyone could run an attested node from the published zs-node image, or build and update one from its public source when Tinfoil changes something it pins. zs-proxy accepts such a build once its config lists the new image and compose, if it runs on an OS image zs-proxy already trusts; the web app accepts only the releases its own trust list names. Operators, the public registry and zs-proxy keep working, and the app runs from any IPFS copy someone pins.",
@@ -2649,8 +2656,8 @@
       "https://github.com/TxnLab/zs-node"
     ],
     "zs-node-release": [
-      "zs-node v0.42.0 release workflow: the reproducible image build",
-      "https://github.com/TxnLab/zs-node/blob/4ccd9617417aa3b08f2c160b5716e59615309849/.github/workflows/release-docker.yml"
+      "zs-node v0.43.1 release workflow: the reproducible image build",
+      "https://github.com/TxnLab/zs-node/blob/13d3e9e5d36d869f0f679dce951465bd29473bbc/.github/workflows/release-docker.yml"
     ],
     "zs-proxy-repo": [
       "zs-proxy on GitHub",
