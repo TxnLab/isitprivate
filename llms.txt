@@ -58,7 +58,7 @@ Columns follow the questions above. The averages are the ones the map on the pag
 ## If the company quits tomorrow
 
 - A model on your own machine. Stops: Nothing. Keeps running: Everything. It never depended on a company.
-- ZeroSignal. Stops: The hosted web app and its IPFS address. Keeps running: Operators, the public registry, zs-proxy and any copy of the web app someone pins
+- ZeroSignal. Stops: The hosted web app, its IPFS address and TxnLab's nodes, including both attested ones. Keeps running: The other operators' nodes, the public registry, zs-proxy and any copy of the web app someone pins or builds from its public source
 - Morpheus. Stops: The hosted gateway. Keeps running: Providers, the contracts and your own node
 - LibertAI. Stops: The gateway, chat app and the API keys every node checks. Keeps running: The public code
 - Chutes. Stops: Its API, which every request passes through. Keeps running: The miners and the public code

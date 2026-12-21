@@ -217,13 +217,21 @@
     {
       "id": "zs-att",
       "checked": "2026-12-14",
+      "updated": "2026-12-21",
       "name": "ZeroSignal",
       "mode": "TEE nodes",
       "group": "open",
       "reason": "Opened only inside a CPU enclave your app checks and a Tinfoil model enclave that enclave checks and encrypts your prompt to. Tinfoil's gateway in between passes only ciphertext. No email or card, and your IP and your prompt reach different parties. The one node doing this is TxnLab's, and Tinfoil runs the models.",
-      "setup": "Web app at zerosignal.ai with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.41.2 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.",
-      "quits": "The hosted web app, the ipfs.zerosignal.ai address and both attested nodes, which TxnLab runs, stop. Operators, the public registry and zs-proxy keep working, but no attested node would remain until someone runs one from a zs-node release or its public source. Your recovery phrase opens your account on any copy of the web app someone pins.",
+      "setup": "Web app at zerosignal.ai or its IPFS copy, with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.41.2 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.",
+      "quits": "The hosted web app, the ipfs.zerosignal.ai address and TxnLab's nodes, including both attested ones, stop. The other two operators' nodes, the public registry and zs-proxy keep working, but no attested node would remain until someone runs one from a zs-node release or its public source. Your recovery phrase, if you saved it, moves your funds to a new passkey on any copy of the web app someone pins or builds from its public source. Chats saved under one address move by export or sync.",
       "notes": [
+        [
+          "On 21 December 2026 TxnLab published the web app's source under Apache 2.0, and its IPFS copy rebuilds to the same content hash. Open code stays at 4, because nothing yet confirms that the copy zerosignal.ai serves was built from that source.",
+          [
+            "zs-client-repo",
+            "zs-client-verify"
+          ]
+        ],
         [
           "On 14 December 2026 the node began checking each model enclave's NVIDIA GPUs itself, against NVIDIA's signed reference values and a driver floor. Scores are unchanged: a GPU's report isn't tied to the machine beside it, three enclaves run AMD firmware below AMD's newest fixes, and nothing checks the model weights.",
           [
@@ -305,7 +313,7 @@
           ]
         ],
         [
-          "An admin can evict an operator acting in bad faith, slash part of its stake and update the contracts.",
+          "An admin can pause new payments, evict an operator acting in bad faith, slash part of its stake and update the contracts.",
           [
             "zs-staking",
             "zs-registry"
@@ -319,7 +327,7 @@
           ]
         ],
         [
-          "If the company quit, the ipfs.zerosignal.ai address and its pin would lapse. The app keeps working from any copy someone pins.",
+          "If the company quit, the ipfs.zerosignal.ai address and its pin would lapse. The app keeps working from any copy someone pins or builds from its public source.",
           [
             "zs-ipfs"
           ]
@@ -340,15 +348,15 @@
       },
       "w": {
         "identity": "A passkey on your device is the account, with no email or password. Your balance has a public address that groups your payments together but carries no name.",
-        "pii": "Nothing personal is needed when you fund with crypto. Card funding runs through Coinbase, which verifies your identity.",
-        "payment": "You pay per message from a balance you hold. Payments settle on a public ledger under a stable address that isn't your name. Anyone can see which payments came from it, when and how much, but not what you asked.",
+        "pii": "Nothing personal is needed when you fund with crypto. Card funding, where offered, runs through a third party that may verify your identity.",
+        "payment": "You pay per message from a balance you hold. Payments settle on a public ledger under a stable address that isn't your name. Anyone can see which payments came from it, when and how much, but not what you asked. One exception shows part of an answer: if a reply doesn't match its signed receipt, the app disputes the payment and posts up to the first 1,800 bytes of that reply on the ledger as evidence.",
         "prompt": "Your device encrypts it to a key held in the node's CPU enclave. The node encrypts it again to a Tinfoil model enclave it has checked, with GPUs in confidential mode, and Tinfoil's gateway passes it there as ciphertext. The node checks each enclave's GPUs against NVIDIA's signed reference values at startup and on a timer, but a GPU's report isn't tied to the CPU beside it, so the node relies on the checked enclave code to collect it from its own GPUs. On 14 December three of the eighteen enclaves the node accepted ran on AMD machines held to a firmware floor below AMD's newest fixes, which ZeroSignal accepts; the rest were Intel machines at current firmware. The node's own Intel host is within Intel's grace period for its August update. Web searches also leave the enclave.",
         "split": "A relay run by a different operator sees your IP but not the request. The node sees the prompt inside its enclave and only the relay's address. Tinfoil sees it only inside a model enclave, and only the node's address; its gateway sees which model and enclave a request goes to and its size and timing, not the prompt.",
         "history": "Chats are stored encrypted on your device. Optional sync goes to a folder or bucket you choose, encrypted with a key from your passkey.",
         "attested": "Before sending, your app checks the node's CPU attestation, boot chain, configuration and exact zs-node release, byte for byte. That configuration names Tinfoil's gateway and, for each model, the entry in Tinfoil's model registry whose enclaves the node may send it to. At startup and on a timer the node checks every enclave the gateway lists for those models: its hardware report, its configuration, which Tinfoil's registry signs and logs publicly, its operating system and containers against Tinfoil's signed builds, and each GPU's signed report against NVIDIA's published values, with a driver floor and revocation checks. It encrypts each prompt only to an enclave that passed. NVIDIA's GPU firmware is closed, so it is matched to NVIDIA's signatures rather than to public source, and the node marks the model weights as not verified by itself. Your app doesn't check Tinfoil itself, but the zs-node release it checks, including the code that checks Tinfoil's enclaves, rebuilds byte for byte from public source.",
-        "opencode": "The protocol, both payer SDKs, the attestation verifier and zs-proxy are public under Apache 2.0, and so is Tinfoil's enclave code. zs-node, which decrypts your prompt and checks Tinfoil's enclaves, is public under the Functional Source License, and each release is also licensed under Apache 2.0 two years after it is published. The image both attested nodes run rebuilds byte for byte from its public release tag. The web app, which runs on the TypeScript SDK, is closed.",
+        "opencode": "The protocol, both payer SDKs, the attestation verifier and zs-proxy are public under Apache 2.0, and so is Tinfoil's enclave code. zs-node, which decrypts your prompt and checks Tinfoil's enclaves, is public under the Functional Source License, and each release is also licensed under Apache 2.0 two years after it is published. The image both attested nodes run rebuilds byte for byte from its public release tag. The web app is public under Apache 2.0, and its IPFS copy rebuilds to the same content hash from its public commit. Nothing yet confirms that the copy zerosignal.ai serves was built from that source. The payment contract doesn't handle prompts. Its source repository is private, but its compiled program is public.",
         "serve": "Anyone can stake $250 and register a node, with no approval step, and attested-only routing admits it once your app's check of its hardware passes. Such a node can run a CPU-sized model inside its own enclave or forward to an attested upstream such as Tinfoil. Payers don't yet accept nodes with GPUs attached. Today only TxnLab's node serves these models, through Tinfoil.",
-        "kill": "Both attested nodes are TxnLab's, so this setup stops if the company quits. Anyone could run an attested node from the published zs-node image, or build and update one from its public source when Tinfoil changes something it pins. zs-proxy accepts such a build once its config lists the new image and compose, if it runs on an OS image zs-proxy already trusts; the web app accepts only the releases its own trust list names. Operators, the public registry and zs-proxy keep working, and the app runs from any IPFS copy someone pins.",
+        "kill": "Both attested nodes are TxnLab's, so this setup stops if the company quits. Anyone could run an attested node from the published zs-node image, or build and update one from its public source when Tinfoil changes something it pins. zs-proxy accepts such a build once its config lists the new image and compose, if it runs on an OS image zs-proxy already trusts; the web app accepts only the releases its trust list names, which anyone could extend by rebuilding it from public source. The other two operators' nodes, the public registry and zs-proxy keep working, and the app runs from any IPFS copy someone pins or any copy built from its source.",
         "routing": "Your app picks the node from the public operator registry and reaches it through a relay, with no central service picking the node and no sign-up. The node sends every request through Tinfoil's gateway, which picks the model enclave; one the node hasn't checked can't decrypt it, so the request fails. Your app checks the node before sending, and the node checks each enclave."
       },
       "src": {
@@ -362,7 +370,8 @@
         ],
         "payment": [
           "zs-privacy",
-          "zs-funding"
+          "zs-funding",
+          "zs-dispute"
         ],
         "prompt": [
           "zs-gw",
@@ -394,6 +403,9 @@
           "zs-node-repo",
           "zs-node-release",
           "zs-proxy-repo",
+          "zs-client-repo",
+          "zs-client-verify",
+          "zs-contract",
           "tinfoil-faq"
         ],
         "serve": [
@@ -408,6 +420,7 @@
           "zs-registry",
           "zs-cc",
           "zs-node-repo",
+          "zs-client-repo",
           "zs-ipfs"
         ],
         "routing": [
@@ -419,14 +432,21 @@
     },
     {
       "id": "zs-any",
-      "updated": "2026-12-02",
+      "updated": "2026-12-21",
       "name": "ZeroSignal",
       "mode": "any node",
       "group": "open",
       "reason": "Same network, any operator. That operator could read the prompt, but not tell who sent it.",
       "setup": "Web app at zerosignal.ai or its IPFS copy, or zs-proxy, with any node allowed (the default), funded with crypto, relays on.",
-      "quits": "The hosted web app and the ipfs.zerosignal.ai address stop. Operators, the public registry and zs-proxy keep working, and your recovery phrase opens your account on any copy of the web app someone pins. Chats saved under one address move by export or sync.",
+      "quits": "The hosted web app, the ipfs.zerosignal.ai address and TxnLab's nodes stop. The other two operators' nodes, the public registry and zs-proxy keep working. Your recovery phrase, if you saved it, moves your funds to a new passkey on any copy of the web app someone pins or builds from its public source. Chats saved under one address move by export or sync.",
       "notes": [
+        [
+          "On 21 December 2026 TxnLab published the web app's source under Apache 2.0. Its IPFS copy rebuilds to the same content hash. Open code stays at 4, because a standard node can run any build.",
+          [
+            "zs-client-repo",
+            "zs-client-verify"
+          ]
+        ],
         [
           "Open code rose from 2 to 4 on 2 December 2026, when TxnLab published the zs-node source.",
           [
@@ -458,7 +478,7 @@
           ]
         ],
         [
-          "An admin can evict an operator acting in bad faith, slash part of its stake and update the contracts.",
+          "An admin can pause new payments, evict an operator acting in bad faith, slash part of its stake and update the contracts.",
           [
             "zs-staking",
             "zs-registry"
@@ -472,7 +492,7 @@
           ]
         ],
         [
-          "If the company quit, the ipfs.zerosignal.ai address and its pin would lapse. The app keeps working from any copy someone pins.",
+          "If the company quit, the ipfs.zerosignal.ai address and its pin would lapse. The app keeps working from any copy someone pins or builds from its public source.",
           [
             "zs-ipfs"
           ]
@@ -493,15 +513,15 @@
       },
       "w": {
         "identity": "A passkey on your device is the account, with no email or password. Your balance has a public address that groups your payments together but carries no name.",
-        "pii": "Nothing personal is needed when you fund with crypto. Card funding runs through Coinbase, which verifies your identity.",
-        "payment": "You pay per message from a balance you hold. Payments settle on a public ledger under a stable address that isn't your name. Anyone can see which payments came from it, when and how much, but not what you asked.",
+        "pii": "Nothing personal is needed when you fund with crypto. Card funding, where offered, runs through a third party that may verify your identity.",
+        "payment": "You pay per message from a balance you hold. Payments settle on a public ledger under a stable address that isn't your name. Anyone can see which payments came from it, when and how much, but not what you asked. One exception shows part of an answer: if a reply doesn't match its signed receipt, the app disputes the payment and posts up to the first 1,800 bytes of that reply on the ledger as evidence.",
         "prompt": "A standard node decrypts the prompt to run it, as does any hosted provider it forwards to. Its operator could read or keep it, and nothing you can check rules that out. Its retention badge is the operator's own declaration.",
         "split": "A relay run by a different operator sees your IP but not the request. The answering node sees the prompt and only the relay's address.",
         "history": "Chats are stored encrypted on your device. Optional sync goes to a folder or bucket you choose, encrypted with a key from your passkey.",
         "attested": "TEE nodes exist, but standard nodes have nothing to check. A badge shows which is which.",
-        "opencode": "The protocol, both payer SDKs, the attestation verifier and zs-proxy are public under Apache 2.0, so you can read the code that encrypts your prompt and checks a node. zs-node, which decrypts it, is public under the Functional Source License, and each release is also licensed under Apache 2.0 two years after it is published. A standard node can run any build and any model server, which need not be public, and nothing confirms what it runs. The web app, which runs on the TypeScript SDK, is closed.",
+        "opencode": "The protocol, both payer SDKs, the attestation verifier and zs-proxy are public under Apache 2.0, so you can read the code that encrypts your prompt and checks a node. zs-node, which decrypts it, is public under the Functional Source License, and each release is also licensed under Apache 2.0 two years after it is published. A standard node can run any build and any model server, which need not be public, and nothing confirms what it runs. The web app is public under Apache 2.0, and its IPFS copy rebuilds to the same content hash from its public commit; nothing yet confirms that the copy zerosignal.ai serves was built from that source.",
         "serve": "Anyone can register an operator by staking $250, with no application or approval step.",
-        "kill": "Operators, the public registry and zs-proxy keep working without the company. The hosted web app and its IPFS address would stop, but the app runs from any IPFS copy someone pins, and your recovery phrase restores your account there.",
+        "kill": "The other two operators' nodes, the public registry and zs-proxy don't need the company to run. Those operators chose names under algo.xyz, a domain TxnLab registered. Its records live on the public ledger, and both TxnLab and Nodely, a separate company, serve them with open-source software. An operator can switch to any other address. The hosted web app, its IPFS address and TxnLab's own nodes would stop. The app runs from any IPFS copy someone pins or any copy built from its public source, and your recovery phrase, if you saved it, moves your funds to a new passkey there. The payment contract stays central: its admin can pause new payments and change its code, and only the admin can settle a payment frozen in a dispute or replace the fee account. If that account could no longer hold USDC, paid requests would stop settling.",
         "routing": "Your app reads the public operator registry, probes each operator and picks one. Requests reach it through a relay, not a central proxy. The browser app does this itself: no gateway and no sign-up."
       },
       "src": {
@@ -515,7 +535,8 @@
         ],
         "payment": [
           "zs-privacy",
-          "zs-funding"
+          "zs-funding",
+          "zs-dispute"
         ],
         "prompt": [
           "zs-privacy",
@@ -536,7 +557,9 @@
         "opencode": [
           "zs-repo",
           "zs-node-repo",
-          "zs-proxy-repo"
+          "zs-proxy-repo",
+          "zs-client-repo",
+          "zs-client-verify"
         ],
         "serve": [
           "zs-network",
@@ -546,7 +569,11 @@
           "zs-network",
           "zs-staking",
           "zs-registry",
-          "zs-ipfs"
+          "zs-client-repo",
+          "zs-ipfs",
+          "zs-spec-escrow",
+          "zs-recovery",
+          "nfd-dns"
         ],
         "routing": [
           "zs-network"
@@ -2655,6 +2682,34 @@
       "zs-node on GitHub",
       "https://github.com/TxnLab/zs-node"
     ],
+    "zs-client-repo": [
+      "ZeroSignal web app source on GitHub",
+      "https://github.com/TxnLab/zs-client"
+    ],
+    "zs-client-verify": [
+      "ZeroSignal web app: how to rebuild and verify the IPFS copy",
+      "https://github.com/TxnLab/zs-client/blob/5ef6faece93058a14f2cfc727cf57ee7b8cdf126/README.md#verify-the-ipfs-copy"
+    ],
+    "zs-contract": [
+      "ZeroSignal payment contract: interface and compiled TEAL",
+      "https://github.com/TxnLab/zerosignal/blob/12307e9d0a91e3735d64b58997628f340e1a9262/go/escrow/ZeroSignalEscrow.arc56.json"
+    ],
+    "zs-spec-escrow": [
+      "ZeroSignal protocol spec: the payment contract, its fee account and frozen payments",
+      "https://github.com/TxnLab/zerosignal/blob/12307e9d0a91e3735d64b58997628f340e1a9262/SPEC.md#settlement-asset-model"
+    ],
+    "zs-dispute": [
+      "ZeroSignal SDK: the receipt check and the reply excerpt a dispute posts",
+      "https://github.com/TxnLab/zerosignal/blob/12307e9d0a91e3735d64b58997628f340e1a9262/sdk/src/receipt-check.ts"
+    ],
+    "zs-recovery": [
+      "ZeroSignal docs: Recovery",
+      "https://docs.zerosignal.ai/for-users/recovery"
+    ],
+    "nfd-dns": [
+      "nfd-coredns: the DNS server for algo.xyz names stored on the ledger",
+      "https://github.com/TxnLab/nfd-coredns"
+    ],
     "zs-node-release": [
       "zs-node v0.43.1 release workflow: the reproducible image build",
       "https://github.com/TxnLab/zs-node/blob/13d3e9e5d36d869f0f679dce951465bd29473bbc/.github/workflows/release-docker.yml"
@@ -3240,8 +3295,8 @@
     },
     {
       "who": "ZeroSignal",
-      "stops": "The hosted web app and its IPFS address",
-      "keeps": "Operators, the public registry, zs-proxy and any copy of the web app someone pins"
+      "stops": "The hosted web app, its IPFS address and TxnLab's nodes, including both attested ones",
+      "keeps": "The other operators' nodes, the public registry, zs-proxy and any copy of the web app someone pins or builds from its public source"
     },
     {
       "who": "Morpheus",
