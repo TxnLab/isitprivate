@@ -200,7 +200,7 @@ Page: https://isitprivate.ai/zerosignal
 
 Average on who can tie it to you: 4.4. Average on who can take it away: 3.0.
 
-Setup scored: Web app at zerosignal.ai or its IPFS copy, with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.43.0 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.
+Setup scored: Web app at zerosignal.ai or its IPFS copy, with Only use attested nodes on and a model whose details show Model enclave checked, or zs-proxy 0.43.0 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.
 
 If the company quits: The hosted web app, the ipfs.zerosignal.ai address and TxnLab's nodes, including both attested ones, stop. The other two operators' nodes, the public registry and zs-proxy keep working, but no attested node would remain until someone runs one from a zs-node release or its public source. Your recovery phrase, if you saved it, moves your funds to a new passkey on any copy of the web app someone pins or builds from its public source. Chats saved under one address move by export or sync.
 
