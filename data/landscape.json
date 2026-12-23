@@ -217,12 +217,12 @@
     {
       "id": "zs-att",
       "checked": "2026-12-14",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "name": "ZeroSignal",
       "mode": "TEE nodes",
       "group": "open",
       "reason": "Opened only inside a CPU enclave your app checks and a Tinfoil model enclave that enclave checks and encrypts your prompt to. Tinfoil's gateway in between passes only ciphertext. No email or card, and your IP and your prompt reach different parties. The one node doing this is TxnLab's, and Tinfoil runs the models.",
-      "setup": "Web app at zerosignal.ai or its IPFS copy, with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.41.2 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.",
+      "setup": "Web app at zerosignal.ai or its IPFS copy, with Only use attested nodes on and a model whose details show Upstream enclave checked, or zs-proxy 0.43.0 or later requiring attested nodes with one of those models, funded with crypto, relays on (the default). Today that is one node, which forwards to Tinfoil and serves Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3 and gpt-oss-120b.",
       "quits": "The hosted web app, the ipfs.zerosignal.ai address and TxnLab's nodes, including both attested ones, stop. The other two operators' nodes, the public registry and zs-proxy keep working, but no attested node would remain until someone runs one from a zs-node release or its public source. Your recovery phrase, if you saved it, moves your funds to a new passkey on any copy of the web app someone pins or builds from its public source. Chats saved under one address move by export or sync.",
       "notes": [
         [
@@ -2711,8 +2711,8 @@
       "https://github.com/TxnLab/nfd-coredns"
     ],
     "zs-node-release": [
-      "zs-node v0.43.1 release workflow: the reproducible image build",
-      "https://github.com/TxnLab/zs-node/blob/13d3e9e5d36d869f0f679dce951465bd29473bbc/.github/workflows/release-docker.yml"
+      "zs-node v0.44.0 release workflow: the reproducible image build",
+      "https://github.com/TxnLab/zs-node/blob/8626b9f93c66d4a4ec95660f6695939a90c7f417/.github/workflows/release-docker.yml"
     ],
     "zs-proxy-repo": [
       "zs-proxy on GitHub",
